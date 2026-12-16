@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Copy ~/Downloads to OneDrive as plain files (browsable, no unpacking). Safe to re-run:
-# only new or changed files are copied, nothing in OneDrive is deleted.
+# Copy ~/Downloads to the backup folder in DEST as plain files (browsable, no unpacking). Safe to re-run:
+# only new or changed files are copied, nothing in the backup is deleted.
 set -euo pipefail
 
-DEST="${DEST:-$(ls -d ~/Library/CloudStorage/OneDrive-* | head -1)/mac-backup}"
+DEST="${DEST:?set DEST to the backup folder, e.g. DEST=/Volumes/<drive>/mac-backup}"
 mkdir -p "$DEST/Downloads"
 
 rsync -a --exclude .DS_Store ~/Downloads/ "$DEST/Downloads/"

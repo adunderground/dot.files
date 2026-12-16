@@ -80,7 +80,7 @@ alias gpsh='git push'
 alias gss='git status -s'
 alias gs='echo ""; echo "*********************************************"; echo -e "   DO NOT FORGET TO PULL BEFORE COMMITTING"; echo "*********************************************"; echo ""; git status'
 
-# Secrets live in ~/.secrets (never committed; backed up to OneDrive)
+# Secrets live in ~/.secrets (never committed; backed up by backup.sh)
 [ -f ~/.secrets ] && . ~/.secrets
 
 . "$HOME/.local/bin/env"
@@ -100,12 +100,4 @@ let err = on ? TISDisableInputSource(src) : TISEnableInputSource(src)
 guard err == noErr else { print("failed: \(err)"); exit(1) }
 print("Ukrainian \(on ? "removed" : "added")")
 SWIFT
-}
-
-# Foreman Flow — read-only TUI of a foreman board: fflow <project-slug> [goal-bead-id]
-fflow() {
-	local slug=$1 db=~/Code/plans/$1/.beads
-	[[ -z $slug ]] && { echo "usage: fflow <project-slug> [bead-id]" >&2; return 2; }
-	[[ -d $db ]] || { echo "fflow: no board at $db" >&2; return 1; }
-	bun --install=fallback run ~/adev/wobo-marketplace/plugins/engineer-tools/foreman/scripts/flow/index.ts --db "$db" ${2:+"$2"}
 }

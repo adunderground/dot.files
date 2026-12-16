@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Refresh the app settings saved in this repo from the current Mac. Re-run before the
 # wipe, review `git diff`, commit. Only public-safe settings land here; anything with
-# credentials goes through backup.sh to OneDrive instead.
+# credentials goes through backup.sh instead.
 set -euo pipefail
 cd "$(dirname "$0")"
 AS=~/Library/Application\ Support

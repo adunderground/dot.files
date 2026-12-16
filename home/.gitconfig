@@ -5,6 +5,6 @@
 	clean = git-lfs clean -- %f
 [user]
 	name = Arkady Dolina
-	email = arkady.dolina@workboard.com
+	email = 55853692+adunderground@users.noreply.github.com
 [url "https://github.com/"]
 	insteadOf = git@github.com:

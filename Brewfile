@@ -1,5 +1,4 @@
-# Personal tools. The WorkBoard dev stack (OrbStack/k8s, tilt, helm, az, mkcert...)
-# comes from `wobo-onboard` — don't install those here or they fight it.
+# Personal tools and apps.
 tap "oven-sh/bun"
 
 # shell
@@ -36,13 +35,12 @@ cask "hiddenbar"
 cask "iterm2"
 cask "font-anonymous-pro"   # iTerm profile font
 cask "visual-studio-code"
-cask "cursor"
+cask "cursor"         # Homebrew renamed it; installs as "Grok Build.app"
 cask "intellij-idea"
 
 # dev apps
-cask "github"         # skip if Company Portal already installed GitHub Desktop
+cask "github"         # skip if GitHub Desktop is already installed
 cask "postman"
-cask "dbeaver-community"
 cask "mysqlworkbench"
 cask "pgadmin4"
 cask "ngrok"
@@ -51,5 +49,6 @@ cask "ngrok"
 cask "obsidian"
 cask "firefox"
 cask "signal"
+cask "slack"
 cask "spotify"
 cask "obs"

@@ -1,26 +1,21 @@
 #!/usr/bin/env bash
 # Run on the OLD laptop before the wipe. Copies everything that must NOT go in this
-# public repo (secrets, WorkBoard-internal Claude config and history, foreman boards) to OneDrive.
+# public repo (secrets, private Claude config and history) to the folder given in DEST.
 set -euo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"
 
-DEST="${DEST:-$(ls -d ~/Library/CloudStorage/OneDrive-* | head -1)/mac-backup}"
+export DEST="${DEST:?set DEST to the backup folder, e.g. DEST=/Volumes/<drive>/mac-backup}"
 mkdir -p "$DEST"
-
-# Secrets: every export in ~/.bash_profile that carries a token/key -> ~/.secrets
-grep -E '^export (GITHUB_USERNAME|NPM_AUTH_TOKEN|NPM_TOKEN|GITHUBTOKEN|WB_IDENTITY_PUBLIC_KEY|WB_JWT_[A-Z_]+|NPM_DHTMLX_TOKEN)=' \
-  ~/.bash_profile > ~/.secrets
-chmod 600 ~/.secrets
 
 cd ~
 tar -czf "$DEST/private.tgz" \
   .secrets .ssh .npmrc \
   .claude/CLAUDE.md .claude/settings.json .claude/commands .claude/skills .claude/bin \
   .agents .config/herdr/config.toml .config/iterm2/cc-status .config/gh \
-  Library/DBeaverData/workspace6/General/.dbeaver \
   "Library/Application Support/obs-studio/basic" "Library/Application Support/obs-studio/global.ini" \
   Library/Preferences/com.lwouis.alt-tab-macos.license.plist \
-  adev/.foreman adev/skills-lock.json adev/bash_profile.sh \
-  adev/Coreai4387ResetCommand.php adev/pros-cons.txt adev/docs \
+  adev/skills-lock.json adev/bash_profile.sh \
+  adev/pros-cons.txt adev/docs \
   2> >(grep -v 'Removing leading' >&2) || true
 
 echo "Wrote $DEST/private.tgz ($(du -h "$DEST/private.tgz" | cut -f1))"
@@ -34,5 +29,5 @@ tar -czf "$DEST/claude-history.tgz" \
   2> >(grep -v 'Removing leading' >&2) || true
 
 echo "Wrote $DEST/claude-history.tgz ($(du -h "$DEST/claude-history.tgz" | cut -f1))"
-"$(dirname "$0")/backup-downloads.sh"
+"$HERE/backup-downloads.sh"
 echo "Now export Raycast settings by hand: Raycast > Settings > Advanced > Export -> $DEST/"
