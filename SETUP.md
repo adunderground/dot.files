@@ -14,7 +14,7 @@ On the new Mac, sign in to github.com in Safari, open this page, and paste this 
 That installs Homebrew and the GitHub CLI, signs you in (so it also works while this repo is
 private), downloads the repo and starts `install.sh`.
 
-**Gaming too?** Add ` --gamer` to the end of that command to also get Steam, Discord and PhotoCraft. On a
+**Gaming too?** Add ` --gamer` to the end of that command to also get Steam, Discord, PhotoCraft and ArtCraft. On a
 Mac that's already set up, run `~/adev/dot.files/install.sh --gamer`.
 
 **Something failed?** The end of the run lists it. Fix it if needed and run
@@ -56,7 +56,7 @@ Optional: Telegram. The installer asks once (y/n) and remembers a no; to be aske
 
 | Flag | Adds | App list |
 |---|---|---|
-| `--gamer` | Steam, Discord, PhotoCraft (photo editor) | `Brewfile.gamer` |
+| `--gamer` | Steam, Discord, PhotoCraft (photo editor), ArtCraft (AI images and video) | `Brewfile.gamer` |
 | `--work` | work look (blue, galaxy); no extra apps yet | `Brewfile.work`, used once it exists |
 
 ## Before wiping the old Mac

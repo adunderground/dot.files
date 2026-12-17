@@ -2,3 +2,4 @@
 cask "steam"
 cask "discord"
 cask "photocraft"    # ArtCraft's open-source photo editor
+cask "artcraft"      # ArtCraft, for AI images and video

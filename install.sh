@@ -1,7 +1,7 @@
 #!/bin/bash
 # Sets up a Mac from this repo. Safe to re-run: finished steps are skipped, a failed step
 # doesn't stop the rest, and anything that failed is listed at the end.
-#   --gamer   also install the apps in Brewfile.gamer (Steam, Discord, PhotoCraft)
+#   --gamer   also install the apps in Brewfile.gamer (Steam, Discord, PhotoCraft, ArtCraft)
 #   --work    work mode: blue, and also the apps in Brewfile.work once there is one
 # Must work in macOS's own bash 3.2. First run on a new Mac: see "Quick start" in SETUP.md.
 set -uo pipefail
@@ -56,6 +56,7 @@ google-chrome|Google Chrome
 steam|Steam
 discord|Discord
 photocraft|PhotoCraft
+artcraft|ArtCraft
 APPS
   if HOMEBREW_BUNDLE_CASK_SKIP="${skip# }" brew bundle --file "$1"; then
     ok "$2"
@@ -234,7 +235,7 @@ for arg in "$@"; do
   case "$arg" in
     --gamer) GAMER=yes ;;
     --work) WORK=yes; INK=39 ;;
-    -h|--help) echo "usage: install.sh [--work] [--gamer]   (--gamer adds Steam, Discord and PhotoCraft)"; exit 0 ;;
+    -h|--help) echo "usage: install.sh [--work] [--gamer]   (--gamer adds Steam, Discord, PhotoCraft and ArtCraft)"; exit 0 ;;
     *) die "Unknown option: $arg (usage: install.sh [--work] [--gamer])" ;;
   esac
 done
@@ -461,7 +462,7 @@ try "Playwright MCP" has_playwright_mcp
 try "Google Chrome is the default browser" chrome_is_default
 for app in Itsycal Spotify Obsidian; do try "$app" test -d "$APPDIR/$app.app"; done
 if [ "$GAMER" = yes ]; then
-  for app in Steam Discord PhotoCraft; do try "$app" test -d "$APPDIR/$app.app"; done
+  for app in Steam Discord PhotoCraft ArtCraft; do try "$app" test -d "$APPDIR/$app.app"; done
 fi
 
 if [ ${#FAILED[@]} -eq 0 ]; then
