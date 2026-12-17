@@ -177,11 +177,18 @@ if once repos; then
   if yes_no "Clone AD_obsidian, ti2026 and i-have-adhd into ~/adev?"; then CLONE=yes; else finished repos; fi
 fi
 
+TELEGRAM=no
+if once telegram && [ ! -d "$APPDIR/Telegram Desktop.app" ] && [ ! -d "$APPDIR/Telegram.app" ]; then
+  step "Optional apps"
+  if yes_no "Install Telegram?"; then TELEGRAM=yes; else finished telegram; fi
+fi
+
 # ---------- unattended from here ----------
 step "Apps and tools (the long part; nothing to type until it says so)"
 brew trust oven-sh/bun >/dev/null 2>&1   # older Homebrew has no `trust` and doesn't need it
 brewfile "$REPO/Brewfile" "Brewfile"
 [ "$GAMER" = no ] || brewfile "$REPO/Brewfile.gamer" "Brewfile.gamer"
+[ "$TELEGRAM" = no ] || try "Telegram" brew install --cask telegram-desktop
 [ -d "$APPDIR/Claude.app" ] || try "Claude desktop" brew install --cask claude
 
 step "Shell files"

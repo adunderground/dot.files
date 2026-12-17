@@ -24,7 +24,7 @@ Mac that's already set up, run `~/adev/dot.files/install.sh --gamer`.
 
 | Part | What happens |
 |---|---|
-| Asks first | Mac password, GitHub sign-in, backup folder (optional), whether to clone personal repos |
+| Asks first | Mac password, GitHub sign-in, backup folder (optional), whether to clone personal repos, whether to install Telegram |
 | Runs on its own | everything in the `Brewfile`, Claude desktop, shell files, Node.js, command-line agents, app and macOS settings, VS Code extensions |
 | Your turn | app permissions, Raycast import, Claude history |
 | Checks | the required software below |
@@ -45,6 +45,9 @@ Everything in the `Brewfile` gets installed; the run only counts as done when th
 | Spotify | `Brewfile` |
 | Obsidian | `Brewfile` (the vault is the `AD_obsidian` repo) |
 | Claude Code | `npm` |
+
+Optional: Telegram. The installer asks once (y/n) and remembers a no; to be asked again, delete
+`~/.local/state/dot.files/telegram`.
 
 ## Flags
 
