@@ -31,4 +31,10 @@ done
 code --list-extensions > editors/Code/extensions.txt
 ls ~/.cursor/extensions | grep -v '\.json$' | sed -E 's/-[0-9]+\.[0-9]+.*$//' | sort -u > editors/Cursor/extensions.txt
 
-grep -rliE 'ghp_|PRIVATE KEY|password|secret' macos editors && echo "^ review these before committing" || echo "Settings refreshed; review git diff"
+# Raycast store extensions, as author/name
+mkdir -p raycast
+for f in ~/.config/raycast/extensions/*/package.json; do
+  python3 -I -c 'import json,sys; p=json.load(open(sys.argv[1])); print(p["author"]+"/"+p["name"])' "$f"
+done | sort -fu > raycast/extensions.txt
+
+grep -rliE 'ghp_|PRIVATE KEY|password|secret' macos editors raycast && echo "^ review these before committing" || echo "Settings refreshed; review git diff"

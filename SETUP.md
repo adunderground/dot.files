@@ -26,7 +26,7 @@ Mac that's already set up, run `~/adev/dot.files/install.sh --gamer`.
 |---|---|
 | Asks first | Mac password, GitHub sign-in, backup folder (optional), whether to clone personal repos, whether to install Telegram |
 | Runs on its own | everything in the `Brewfile`, Claude desktop, shell files, Node.js, command-line agents, app and macOS settings, VS Code extensions |
-| Your turn | default browser, app permissions, Raycast import, Claude history |
+| Your turn | default browser, app permissions, Raycast import and missing extensions, Claude history |
 | Checks | the required software below |
 
 App settings, macOS settings and the "your turn" steps happen once, so a re-run never undoes
@@ -82,7 +82,7 @@ Unpushed branches and stashes are not backed up.
 | macOS | Dock, Finder, hot corner, screenshots, clock | `macos/system.sh` |
 | VS Code, Cursor | settings; extensions for VS Code | `editors/` |
 | OBS, gh, ssh, `~/.secrets`, Claude config | scenes, config, keys | `private.tgz` |
-| Raycast | everything | `.rayconfig` in the backup folder |
+| Raycast | everything; store extensions also from `raycast/extensions.txt` | `.rayconfig` in the backup folder |
 
 Sign in again to get these back: Chrome, Firefox, Slack, Spotify, Postman. Signal has to be
 re-linked from the phone. Dock apps have to be re-added, and the iTerm AI API key re-entered.

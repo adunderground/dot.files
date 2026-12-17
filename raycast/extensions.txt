@@ -1,0 +1,7 @@
+AntonNiklasson/lorem-ipsum
+gebeto/translate
+mattisssa/spotify-player
+tegola/remove-paywall
+tonka3000/speedtest
+tonka3000/weather
+yuercl/imessage-2fa

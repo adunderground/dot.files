@@ -424,6 +424,24 @@ if once raycast; then
   note "No .rayconfig? Just press Return."
   if pause; then finished raycast; fi
 fi
+# Raycast can't install store extensions from the command line: open each missing one's store page
+raycast_has() {  # <author/name>: is it installed?
+  grep -qslE "\"name\": *\"${1#*/}\"" "$HOME"/.config/raycast/extensions/*/package.json 2>/dev/null
+}
+if [ -d "$APPDIR/Raycast.app" ]; then
+  missing=()
+  while read -r ext; do
+    [ -n "$ext" ] && ! raycast_has "$ext" && missing+=("$ext")
+  done < "$REPO/raycast/extensions.txt"
+  if [ ${#missing[@]} -gt 0 ]; then
+    step "Your turn: Raycast extensions (${#missing[@]})"
+    for ext in "${missing[@]}"; do
+      open "raycast://extensions/$ext"
+      note "Click Install on $ext in Raycast."
+      if pause && raycast_has "$ext"; then ok "Raycast extension $ext"; else fail "Raycast extension $ext"; fi
+    done
+  fi
+fi
 if [ -n "$BACKUP" ] && [ -f "$BACKUP/claude-history.tgz" ]; then
   step "Your turn: Claude history"
   note "Open Claude, sign in, quit it (Cmd-Q), then run this in Terminal:"
