@@ -9,7 +9,8 @@ brew "fortune"
 brew "cowsay"
 brew "tlrc"          # official tldr client (formula "tldr" was removed)
 brew "jq"
-brew "fnm"
+brew "fnm"           # installs Node.js 22 (see install.sh)
+brew "python3"
 brew "gh"
 brew "pandoc"
 brew "pre-commit"

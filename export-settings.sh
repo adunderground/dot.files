@@ -20,9 +20,6 @@ for k in [k for k in p if k.startswith(("NoSync", "SU", "NSWindow Frame", "NSSpl
 sys.stdout.buffer.write(plistlib.dumps(p, fmt=plistlib.FMT_XML))' > "macos/prefs/$id.plist"
 done
 
-# LidRun automation rules
-mkdir -p macos/lidrun && cp "$AS/LidRun/rules.json" macos/lidrun/
-
 # Editors: settings, keybindings, snippets, extension lists
 for ed in Code Cursor; do
   mkdir -p "editors/$ed"
