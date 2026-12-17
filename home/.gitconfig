@@ -1,0 +1,10 @@
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[user]
+	name = Arkady Dolina
+	email = 55853692+adunderground@users.noreply.github.com
+[url "https://github.com/"]
+	insteadOf = git@github.com:
