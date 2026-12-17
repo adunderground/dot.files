@@ -1,3 +1,4 @@
 # Extra apps for `install.sh --gamer`, on top of the core Brewfile.
 cask "steam"
 cask "discord"
+cask "photocraft"    # ArtCraft's open-source photo editor
