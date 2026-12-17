@@ -49,6 +49,7 @@ cask "ngrok"
 # everything else
 cask "obsidian"
 cask "firefox"
+cask "google-chrome" # Playwright MCP drives it
 cask "signal"
 cask "slack"
 cask "spotify"

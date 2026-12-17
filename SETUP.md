@@ -26,7 +26,7 @@ Mac that's already set up, run `~/adev/dot.files/install.sh --gamer`.
 |---|---|
 | Asks first | Mac password, GitHub sign-in, backup folder (optional), whether to clone personal repos, whether to install Telegram |
 | Runs on its own | everything in the `Brewfile`, Claude desktop, shell files, Node.js, command-line agents, app and macOS settings, VS Code extensions |
-| Your turn | app permissions, Raycast import, Claude history |
+| Your turn | default browser, app permissions, Raycast import, Claude history |
 | Checks | the required software below |
 
 App settings, macOS settings and the "your turn" steps happen once, so a re-run never undoes
@@ -45,6 +45,9 @@ Everything in the `Brewfile` gets installed; the run only counts as done when th
 | Spotify | `Brewfile` |
 | Obsidian | `Brewfile` (the vault is the `AD_obsidian` repo) |
 | Claude Code | `npm` |
+| GitHub CLI (`gh`), signed in | Quick start command |
+| Playwright MCP for Claude Code | `claude mcp add`, for all projects; it drives Google Chrome (`Brewfile`) |
+| Google Chrome, as the default browser | `Brewfile`; macOS asks you to confirm the default |
 
 Optional: Telegram. The installer asks once (y/n) and remembers a no; to be asked again, delete
 `~/.local/state/dot.files/telegram`.
@@ -54,7 +57,7 @@ Optional: Telegram. The installer asks once (y/n) and remembers a no; to be aske
 | Flag | Adds | App list |
 |---|---|---|
 | `--gamer` | Steam, Discord | `Brewfile.gamer` |
-| `--work` | planned | `Brewfile.work` |
+| `--work` | work look (blue, galaxy); no extra apps yet | `Brewfile.work`, used once it exists |
 
 ## Before wiping the old Mac
 
